@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{TITLE}</title>
+<meta name="description" content="{DESCRIPTION}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--soft:light-dark(#4a525c,#a9b2bd);--panel:light-dark(#f3f5f8,#161b22);--rule:light-dark(#dde2e8,#2a313b);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,52px)}
+h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:14px}
+h3{font-size:21px;line-height:1.25;margin-bottom:6px}
+p{margin:0 0 14px;max-width:68ch}
+nav{border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding-block:14px}
+nav b{font-weight:800;margin-inline-end:auto}
+nav a{text-decoration:none;font-weight:600;color:var(--soft)}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:56px 48px}
+.lede{font-size:20px;color:var(--soft);margin-top:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.tags span{border:1px solid var(--rule);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:800;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+/* metro map */
+.map{background:var(--panel);border-radius:16px;padding:26px 22px}
+.map small{display:block;color:var(--soft);font-size:14px;margin-bottom:14px}
+.line{position:relative;padding-inline-start:34px;margin:0;list-style:none}
+.line::before{content:"";position:absolute;inset-inline-start:9px;top:10px;bottom:10px;width:8px;border-radius:4px;background:var(--c)}
+.line li{position:relative;padding:6px 0 10px}
+.line li::before{content:"";position:absolute;inset-inline-start:-31px;top:10px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--c)}
+.line li.x::before{width:22px;height:22px;inset-inline-start:-34px;top:7px;border-color:var(--ink);border-width:5px}
+.line li b{display:block;font-size:17px;line-height:1.3}
+.line li span{font-size:14px;color:var(--soft)}
+.name{display:inline-block;font-weight:800;font-size:13px;color:#fff;background:var(--c);border-radius:5px;padding:2px 8px;margin:4px 0 8px}
+.amber .name{color:#111418}
+.blue{--c:var(--blue)}.red{--c:var(--red)}.green{--c:var(--green)}.amber{--c:var(--amber)}
+.transfer{margin:2px 0 8px;padding-inline-start:34px;font-size:14px;font-weight:600;color:var(--soft)}
+/* sections */
+section{padding-block:56px;border-top:1px solid var(--rule)}
+.band{border-top:8px solid var(--c)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+.kicker{font-weight:800;color:var(--c);margin-bottom:10px;font-size:16px}
+.blue .kicker{color:light-dark(#0a5cff,#5b93ff)}
+.red .kicker{color:light-dark(#c81e17,#ff6b65)}
+.steps{display:flex;flex-wrap:wrap;gap:0;margin:22px 0 26px;padding:0;list-style:none}
+.steps li{flex:1 1 150px;position:relative;padding:28px 14px 0 0;font-size:15px}
+.steps li::before{content:"";position:absolute;left:0;right:0;top:9px;height:6px;background:var(--c)}
+.steps li::after{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--c)}
+.steps b{display:block;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--panel);border-radius:12px;padding:20px}
+.card p{font-size:16px;margin:0}
+.stack{color:var(--soft);font-size:15px;margin-top:18px}
+ul.plain{margin:0;padding-inline-start:20px}
+ul.plain li{margin-bottom:8px;max-width:70ch}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px 36px}
+.skills h3{font-size:18px;padding-top:12px;border-top:6px solid var(--c)}
+.skills p{font-size:16px;color:var(--soft)}
+.contact{background:var(--ink);color:var(--bg);border-top:0}
+.contact .btn{border-color:var(--bg)}
+.contact .btn.main{background:var(--bg);color:var(--ink)}
+.contact p{color:inherit;opacity:.85}
+footer{padding:22px 0;font-size:14px;color:var(--soft)}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr);gap:28px}.hero{padding-block:36px}}
+@media(max-width:600px){body{font-size:16px}.lede{font-size:18px}section{padding-block:40px}.steps li{flex-basis:100%;padding:0 0 14px 34px}.steps li::before{left:7px;right:auto;top:0;bottom:0;width:6px;height:auto}.steps li::after{top:2px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<style>article{max-width:720px;margin:0 auto;padding:48px 20px}article h1{margin-bottom:10px}.meta{color:var(--soft);font-size:15px;margin-bottom:28px}article h2{font-size:28px;margin:34px 0 10px}pre{background:var(--panel);padding:16px;border-radius:8px;font-size:14px}</style>
+</head>
+<body>
+<nav><div class="wrap"><b><a href="../" style="text-decoration:none;color:inherit">Michael Moraes</a></b><a href="../#nexus">Nexus Construct</a><a href="../#mcdonalds">McDonald's</a><a href="./">Articles</a><a href="../#contact">Contact</a></div></nav>
+<article>
+<h1>{TITLE}</h1>
+<div class="meta">{DATE} · Michael Moraes</div>
+<p>{INTRO}</p>
+<h2>{SECTION}</h2>
+<p>{TEXT}</p>
+</article>
+</body>
+</html>
