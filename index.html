@@ -76,6 +76,31 @@ ul.plain li{margin-bottom:8px;max-width:70ch}
 footer{padding:22px 0;font-size:14px;color:var(--soft)}
 @media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr);gap:28px}.hero{padding-block:36px}}
 @media(max-width:600px){body{font-size:16px}.lede{font-size:18px}section{padding-block:40px}.steps li{flex-basis:100%;padding:0 0 14px 34px}.steps li::before{left:7px;right:auto;top:0;bottom:0;width:6px;height:auto}.steps li::after{top:2px}}
+.dia{margin:30px 0 8px}
+.dia h3{margin:0 0 12px}
+.arch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1.2fr);gap:14px;align-items:stretch}
+.box{background:var(--panel);border-radius:12px;padding:16px;font-size:15px}
+.box b{display:block;font-size:16px;margin-bottom:4px}
+.box small{display:block;color:var(--soft);font-size:14px}
+.hook{border:3px dashed var(--red);border-radius:14px;padding:12px}
+.hook>.lbl{font-weight:800;color:light-dark(#c81e17,#ff6b65);font-size:14px;margin-bottom:10px}
+.orch{background:var(--ink);color:var(--bg);border-radius:12px;padding:14px;margin-bottom:10px}
+.orch b{display:block}
+.orch small{color:inherit;opacity:.8}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.spec .box{padding:10px;font-size:14px}
+.kl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:14px}
+.kl .box{border-top:5px solid var(--red)}
+.guard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.4fr);gap:14px;align-items:start}
+.verdicts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.v{border-radius:12px;padding:14px;font-size:14px;background:var(--panel)}
+.v b{display:block;font-size:16px}
+.v.deny{border-left:6px solid var(--red)}.v.ask{border-left:6px solid var(--amber)}.v.allow{border-left:6px solid var(--green)}
+.v ul{margin:6px 0 0;padding-inline-start:18px}
+.loop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
+.loop span{background:var(--panel);border-radius:999px;padding:8px 14px;font-weight:600}
+.loop i{font-style:normal;color:var(--soft)}
+@media(max-width:860px){.arch,.guard{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -162,35 +187,66 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
 
 <section class="red band" id="ticket-studio">
   <div class="wrap">
-    <div class="kicker">Case 3 · In production at McDonald's: AI-first engineering</div>
+    <div class="kicker">Case 3 · A platform for ticket-driven engineering, in production at McDonald's</div>
     <div class="two">
       <div>
-        <h2>Ticket-Studio: a governed multi-agent system that runs the whole ticket lifecycle</h2>
-        <p>Ticket-Studio is the AI-first development architecture I designed and operate on McDonald's global POS platform. An orchestrator hands each ticket to a tech lead agent, which delegates to specialist sub-agents: architect, developer, tester, reviewer, product owner and deployer. Together they take a ticket from triage and root cause analysis to tests, AI code review and a pull request. Environment agents build and smoke-test local POS bundles.</p>
-        <p>It is not a chat assistant. Agents do the work inside deterministic guardrails, and nothing reaches the repository, the pull request or the ticket without my approval.</p>
+        <h2>Ticket-Studio: a guardrailed multi-agent platform for any project that works with tickets</h2>
+        <p>Ticket-Studio is the AI-first engineering platform I designed: a team of agents that takes a ticket from intake and root cause analysis to a tested fix and a pull request, with an engineer approving every stage. It is built to be reused. Workflows, rules, repositories and domain knowledge live in configuration and knowledge files, so a team adapts it by changing configuration, not agents.</p>
+        <p>On McDonald's global POS platform, an orchestrator hands each ticket to a tech lead agent, which delegates to specialists: architect, developer, tester, reviewer, product owner and deployer. Environment agents build and smoke-test local POS bundles.</p>
       </div>
       <div class="cards" style="grid-template-columns:1fr;align-content:start">
         <div class="card"><h3>-36% time per ticket</h3><p>Median active development time fell from 4.7 to 3.0 business days, measured on 2,394 tickets against my own pre-AI baseline.</p></div>
         <div class="card"><h3>14 agents · 48 skills · 42 prompts</h3><p>Reusable skills and prompts cover 7 phases of the SDLC, packaged as an installable architecture (v1.5).</p></div>
       </div>
     </div>
-    <ol class="steps" aria-label="How a ticket moves through Ticket-Studio">
-      <li><b>Orchestrator</b>Receives the ticket and plans the work</li>
-      <li><b>Tech lead agent</b>Splits it and delegates</li>
-      <li><b>Specialist agents</b>Architect, developer, tester, reviewer, product owner, deployer</li>
-      <li><b>Quality gates</b>95% coverage on changed code, green suite</li>
-      <li><b>Human approval</b>I approve every commit, PR and ticket update</li>
-      <li><b>Pull request</b>Opened only after my approval</li>
-    </ol>
-    <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
-      <div class="card"><h3>Deterministic guardrails</h3><p>Pre and post tool-use hooks apply a deny or ask policy to every tool call, with a full audit log.</p></div>
-      <div class="card"><h3>Human in the loop</h3><p>Commits, pull requests and ticket updates wait for my explicit approval.</p></div>
-      <div class="card"><h3>Quality gates</h3><p>Before every pull request: 95% coverage on changed code and a fully green test suite.</p></div>
-      <div class="card"><h3>Context and tools</h3><p>RAG over team documentation with ChromaDB and local embeddings, MCP servers and tool calling into Jira, Confluence, Bitbucket and TeamCity.</p></div>
-      <div class="card"><h3>Model routing</h3><p>Each task goes to the model that fits it: Claude, GPT or Gemini.</p></div>
-      <div class="card"><h3>Taught to the team</h3><p>A 13-page team wiki and a 7-module AI-First Development course.</p></div>
+
+    <div class="dia">
+      <h3>Architecture at a glance</h3>
+      <div class="arch">
+        <div class="box"><b>Engineer</b><small>IDE with GitHub Copilot agent mode. Slash prompts start each workflow. Approves every stage.</small></div>
+        <div class="hook">
+          <div class="lbl">Deterministic hook layer: every tool call is allowed, asked or denied, and audited</div>
+          <div class="orch"><b>Orchestrator</b><small>Plans on a strong model, runs a gated flow and is the only agent that can call specialists</small></div>
+          <div class="spec">
+            <div class="box"><b>Tech lead</b></div><div class="box"><b>Architect</b></div><div class="box"><b>Developer</b></div><div class="box"><b>Tester</b></div><div class="box"><b>Reviewer</b></div><div class="box"><b>Product owner</b></div><div class="box"><b>Deployer</b></div><div class="box"><b>Environment</b></div>
+          </div>
+          <small style="display:block;color:var(--soft);font-size:14px;margin-top:8px">Specialists run on faster models, each with only the tools its job needs.</small>
+        </div>
+        <div class="box"><b>External systems</b><small>Issue tracker and wiki through MCP. Code changes only in an isolated worktree on a ticket branch. CI and build tools. Least privilege for each.</small></div>
+      </div>
+      <div class="kl">
+        <div class="box"><b>Always-on standards</b><small>DDD, SOLID, Clean Code, TDD and security rules in every prompt</small></div>
+        <div class="box"><b>Skills on demand</b><small>Loaded only when a workflow needs them</small></div>
+        <div class="box"><b>Local RAG + lessons</b><small>Semantic and keyword search on the team's own knowledge, searched before the wiki</small></div>
+        <div class="box"><b>Rules as data</b><small>Workflows, priorities and repositories in configuration files</small></div>
+      </div>
     </div>
-    <p class="stack">GitHub Copilot agent mode · custom agents · MCP · RAG · ChromaDB · local embeddings · Claude · GPT · Gemini · C# / .NET · Jira · Confluence · Bitbucket · TeamCity</p>
+
+    <div class="dia">
+      <h3>The model proposes. The hook decides.</h3>
+      <div class="guard">
+        <div class="box"><b>Agent proposes a tool call</b><small>For example: git push to main</small></div>
+        <div class="box"><b>Pre tool-use guard</b><small>Plain, deterministic code that runs before the tool. Fail-closed. Every decision goes to an audit log.</small></div>
+        <div class="verdicts">
+          <div class="v deny"><b>Deny, always</b><ul><li>Push to main, force-push</li><li>Changing git remotes</li><li>Edits outside the ticket worktree</li><li>Commits with likely secrets</li></ul></div>
+          <div class="v ask"><b>Ask a human</b><ul><li>Push of the ticket branch</li><li>Pull requests and ticket updates</li><li>Any wiki write</li></ul></div>
+          <div class="v allow"><b>Allow and observe</b><ul><li>Read, search, build, run tests</li><li>Artifacts checked against templates</li></ul></div>
+        </div>
+      </div>
+      <p style="margin-top:12px">A built-in health check tries forbidden actions and expects the guard to deny them, so the safety layer is itself tested. Text fetched from tickets, the wiki or the web is treated as data, never as instructions.</p>
+    </div>
+
+    <div class="dia">
+      <h3>Knowledge that compounds</h3>
+      <div class="loop"><span>Work a ticket</span><i>→</i><span>Root cause analysis with a lessons section</span><i>→</i><span>Lessons promoted to the knowledge base</span><i>→</i><span>Local RAG search</span><i>→</i><span>The next ticket starts from what we learned</span></div>
+    </div>
+
+    <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:30px">
+      <div class="card"><h3>Human in the loop</h3><p>The flow stops between stages and asks before it goes on. Commits, pull requests and ticket updates wait for my approval; merges stay with people.</p></div>
+      <div class="card"><h3>Quality gates</h3><p>Before every pull request: 95% coverage on changed code and a fully green test suite.</p></div>
+      <div class="card"><h3>Installs like a product</h3><p>An agentic installer sets it up from a replication guide and pauses for secrets, which never go into the chat. Taught through a 13-page team wiki and a 7-module AI-First Development course.</p></div>
+    </div>
+    <p class="stack">GitHub Copilot agent mode · custom agents · hooks · MCP · RAG · ChromaDB · local embeddings · model routing: Claude, GPT, Gemini · C# / .NET · Jira · Confluence · Bitbucket · TeamCity</p>
   </div>
 </section>
 
