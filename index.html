@@ -4,8 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Michael Moraes, Senior .NET and AI Engineer</title>
-<meta name="claude:search" content="A one-page personal portfolio for a senior .NET engineer who builds AI agents. It shows four case studies: an open-source multi-agent platform, a legacy-to-.NET migration, a production multi-agent system for the ticket lifecycle and a family finance app with AI inside, plus skills, mentoring and talks, and contact links. It is styled like a metro map, with coloured lines linking each stage of the work. Also a resume site, developer homepage or GitHub Pages portfolio.">
+<meta name="claude:search" content="A one-page personal portfolio for a senior .NET engineer who builds AI agents. It shows five case studies: an open-source multi-agent platform, a legacy-to-.NET migration, a multi-agent platform for ticket-driven engineering, a family finance app with AI inside and Brazil's DDA payments system, plus skills, mentoring and talks, and contact links. It is styled like a metro map, with coloured lines linking each stage of the work. Also a resume site, developer homepage or GitHub Pages portfolio.">
 <meta name="description" content="Senior .NET engineer with 20+ years of C#/.NET who designs multi-agent AI systems and uses them to modernize legacy software. Remote from Brazil.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Michael Moraes · Senior .NET engineer who builds AI agents">
+<meta property="og:description" content="20+ years of C#/.NET. Multi-agent AI systems with guardrails, used to modernize real legacy software. Five case studies, open to remote contractor roles.">
+<meta property="og:url" content="https://michaeljmoraes.github.io/">
+<meta property="og:image" content="https://michaeljmoraes.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -110,8 +118,14 @@ section[id],header{scroll-margin-top:64px}
 .caseidx a:hover,.caseidx a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .caseidx .n{font-weight:800;color:var(--c);font-size:14px}
 .caseidx .amber .n{color:light-dark(#8a5a00,#ffb400)}
+.caseidx .red .n{color:light-dark(#c81e17,#ff6b65)}
+.caseidx .green .n{color:light-dark(#00804a,#3fd28f)}
 .caseidx b{display:block;font-size:19px;line-height:1.25;margin:4px 0 6px}
 .caseidx span{display:block;color:var(--soft);font-size:15px}
+.meta{font-size:15px;color:var(--soft);margin:-4px 0 16px;font-weight:600}
+details.more{margin-top:18px}
+details.more summary{cursor:pointer;font-weight:800;padding:10px 0}
+details.more summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -124,22 +138,26 @@ section[id],header{scroll-margin-top:64px}
     <p class="lede">20+ years of C#/.NET in production. I design multi-agent AI systems and use them to modernize real, legacy software, with tests and human review on everything they produce.</p>
     <div class="tags"><span>C# / .NET</span><span>Multi-agent systems</span><span>LLM, RAG, MCP</span><span>Legacy modernization</span><span>Remote from Brazil, UTC-3</span><span>Fluent English</span></div>
     <div class="btns">
-      <a class="btn main" href="https://github.com/michaeljmoraes/nexus-construct-claude">See Nexus on GitHub</a>
+      <a class="btn main" href="#cases">See the cases</a>
+      <a class="btn" href="Michael-Moraes-Resume.pdf">Download resume (PDF)</a>
       <a class="btn" href="https://www.linkedin.com/in/michaeljmoraes">LinkedIn</a>
     </div>
   </div>
   <div class="map" aria-label="How my AI work fits together">
-    <small>How the two projects connect</small>
+    <small>How my AI work connects</small>
     <div class="blue"><span class="name">Nexus Construct</span>
       <ul class="line">
         <li><b>Learn agents in depth</b><span>Open-source multi-agent platform, built first</span></li>
-        <li><b>Orchestration, memory, routing</b><span>LangGraph, RAG on Qdrant, local and cloud LLMs</span></li>
-        <li class="x"><b>Apply it at work</b><span>Same ideas, now on a production codebase</span></li>
+        <li class="x"><b>Orchestration, memory, routing</b><span>LangGraph, RAG on Qdrant, local and cloud LLMs</span></li>
+      </ul>
+    </div>
+    <div class="red"><span class="name">Ticket-Studio</span>
+      <ul class="line">
+        <li class="x"><b>A platform for ticket-driven work</b><span>Guardrailed agents, -36% time per ticket at McDonald's</span></li>
       </ul>
     </div>
     <div class="red"><span class="name">McDonald's migration</span>
       <ul class="line">
-        <li class="x"><b>Ticket-Studio</b><span>Governed multi-agent system, -36% time per ticket</span></li>
         <li><b>Legacy JavaScript to C#/.NET</b><span>C++ core kept running through C#/C++ integration</span></li>
         <li><b>Global POS platform</b><span>Restaurants in 100+ countries</span></li>
       </ul>
@@ -167,6 +185,7 @@ section[id],header{scroll-margin-top:64px}
     <div class="two">
       <div>
         <h2>Nexus Construct: where I learned to build agents</h2>
+        <p class="meta">Creator · Personal R&amp;D · 2025 to present · Python, LangGraph, Docker</p>
         <p>Before I used AI at work, I built my own platform to understand how agents really behave. Nexus Construct runs LLM agents in layers, each defined by a declarative config file, all sharing one reasoning pipeline with persistent memory and full tracing. Everything runs locally on Docker, with small local models for the parallel steps and Claude for the final answer.</p>
         <p>It is an active research project, not production software. What it gave me is hands-on judgment about orchestration, memory, model routing and safety, which I then took into production work.</p>
       </div>
@@ -194,6 +213,7 @@ section[id],header{scroll-margin-top:64px}
     <div class="two">
       <div>
         <h2>Moving a global fiscal system from legacy JavaScript to .NET</h2>
+        <p class="meta">Senior Software Engineer (C#/.NET) · RDI / Capgemini, client McDonald's · Mar 2021 to Dec 2026 · C#, .NET, C++ interop</p>
         <p>For 6 years I worked on McDonald's global Point of Sale platform, used in restaurants in more than 100 countries. For 4 of those years I was the direct technical contact with McDonald's for US-market Global Support: I took their requests, turned them into work for the team and reported to them every day.</p>
         <p>That domain knowledge got me picked as a key engineer for the migration of the fiscal system. The legacy logic was JavaScript running on the SpiderMonkey engine. We moved it to C#/.NET while the legacy C++ core kept working through C#/C++ integration, with a NoSQL database in the solution.</p>
       </div>
@@ -216,6 +236,7 @@ section[id],header{scroll-margin-top:64px}
     <div class="two">
       <div>
         <h2>Ticket-Studio: a guardrailed multi-agent platform for any project that works with tickets</h2>
+        <p class="meta">Designer and builder · 2025 to present · Used on McDonald's global POS platform at RDI / Capgemini · GitHub Copilot agent mode, MCP, RAG</p>
         <p>Ticket-Studio is the AI-first engineering platform I designed: a team of agents that takes a ticket from intake and root cause analysis to a tested fix and a pull request, with an engineer approving every stage. It is built to be reused. Workflows, rules, repositories and domain knowledge live in configuration and knowledge files, so a team adapts it by changing configuration, not agents.</p>
         <p>On McDonald's global POS platform, an orchestrator hands each ticket to a tech lead agent, which delegates to specialists: architect, developer, tester, reviewer, product owner and deployer. Environment agents build and smoke-test local POS bundles.</p>
       </div>
@@ -281,6 +302,7 @@ section[id],header{scroll-margin-top:64px}
     <div class="two">
       <div>
         <h2>Prospera+: a family finance app with a hybrid rules + LLM decision layer</h2>
+        <p class="meta">Creator · Personal product · Jun 2026 to present · FastAPI, PostgreSQL, React Native, React</p>
         <p>Prospera+ helps a household get out of debt. Inside the app, decisions are split on purpose. Deterministic rules handle everything that must be exact and free: safe-to-spend for today, budget health, categorization, statement parsing and gamification. An LLM is used only where language matters: a conversational agent, free-text parsing when the rules fail, and generated reports.</p>
         <p>I built it AI-first with Google Antigravity (Gemini): I wrote the specs and the DDD domain model, agents wrote the code, and I reviewed and tested every step. It runs in production on a cloud VM: FastAPI and PostgreSQL behind Caddy, an Android app in React Native and a React web dashboard.</p>
       </div>
@@ -302,6 +324,7 @@ section[id],header{scroll-margin-top:64px}
     <div class="two">
       <div>
         <h2>DDA: moving Brazil's bank payment slips to electronic delivery</h2>
+        <p class="meta">.NET Senior Software Developer / Project Coordinator · CIP · May 2007 to May 2011 · .NET, ASP.NET, SQL Server</p>
         <p>At CIP, Brazil's Interbank Payments Chamber, I was a senior .NET developer and project coordinator on DDA, the national system built with FEBRABAN that delivers payment slips (boletos) electronically to the payer's bank account instead of on paper.</p>
         <p>I worked alongside the team in Rio de Janeiro that implemented the code, handling the many integrations and the technical work with Brazil's Central Bank (Bacen) that a regulated, national payments system requires.</p>
       </div>
@@ -345,7 +368,13 @@ section[id],header{scroll-margin-top:64px}
   <div class="wrap">
     <div class="kicker" style="color:light-dark(#9a6b00,#ffc94d)">Mentoring &amp; Talks</div>
     <h2>I explain technology and mentor teams</h2>
-    <p>Alongside 20+ years building mission-critical .NET systems and multi-agent AI platforms, I actively share knowledge through technical talks, hackathon mentoring, and hands-on workshops.</p>
+    <ul class="plain">
+      <li><b>Speaker and workshops:</b> Campus Party, TDC, Roadsec and corporate sessions on AI, IoT and programming.</li>
+      <li><b>Hackathon mentor:</b> NASA Space Apps, Startup Weekend and port-logistics hackathons, from idea to MVP.</li>
+      <li><b>CyberEduca, 2013 to 2020:</b> co-founded a tech and AI education initiative for young people, covered by national TV and press.</li>
+    </ul>
+    <details class="more">
+      <summary>Full list of talks, mentoring and press coverage</summary>
     <div class="cards" style="margin-top:24px">
       <div class="card">
         <h3>Speaking and technical workshops</h3>
@@ -386,6 +415,7 @@ section[id],header{scroll-margin-top:64px}
       <li><b>Fundação Telefônica Vivo:</b> featured on innovative approaches to teaching programming. <a href="https://www.fundacaotelefonicavivo.org.br/noticias/toda-crianca-pode-aprender-a-programar/">Read the article</a>.</li>
       <li><b>Jornal da Band, Folha de S.Paulo and Revista Galileu:</b> national TV and print coverage on democratizing access to programming and AI. See <a href="https://www.youtube.com/live/KfUEC2pvYyI?t=2371">Jornal da Band</a>, <a href="https://www1.folha.uol.com.br/cotidiano/2018/10/conheca-historias-de-criancas-que-se-mexem-para-mudar-a-realidade.shtml">Folha de S.Paulo</a> and <a href="https://revistagalileu.globo.com/Revista/noticia/2017/11/professores-youtubers-conheca-os-canais-que-democratizam-educacao.html">Revista Galileu</a>.</li>
     </ul>
+    </details>
   </div>
 </section>
 
@@ -395,6 +425,8 @@ section[id],header{scroll-margin-top:64px}
     <p>Full-time, hands-on senior engineering with US and global teams: .NET back ends, and .NET with AI agents. Based in Brazil, UTC-3, with good overlap with US hours.</p>
     <div class="btns">
       <a class="btn main" href="https://www.linkedin.com/in/michaeljmoraes">Message me on LinkedIn</a>
+      <a class="btn" href="Michael-Moraes-Resume.pdf">Download resume (PDF)</a>
+      <!-- EMAIL: add a mailto button here once Michael confirms which address can be public -->
       <a class="btn" href="https://github.com/michaeljmoraes">GitHub</a>
     </div>
   </div>
