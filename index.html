@@ -101,11 +101,22 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
 .loop span{background:var(--panel);border-radius:999px;padding:8px 14px;font-weight:600}
 .loop i{font-style:normal;color:var(--soft)}
 @media(max-width:860px){.arch,.guard{grid-template-columns:minmax(0,1fr)}}
+nav{position:sticky;top:0;z-index:10;background:var(--bg)}
+.navcta{color:var(--bg)!important;background:var(--ink);padding:6px 14px;border-radius:8px}
+section[id],header{scroll-margin-top:64px}
+@media(max-width:600px){nav b{flex-basis:100%}nav .wrap{gap:6px 16px;padding-block:10px}section[id]{scroll-margin-top:90px}}
+.caseidx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.caseidx a{display:block;text-decoration:none;background:var(--panel);border-radius:12px;padding:18px 20px;border-top:8px solid var(--c)}
+.caseidx a:hover,.caseidx a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.caseidx .n{font-weight:800;color:var(--c);font-size:14px}
+.caseidx .amber .n{color:light-dark(#8a5a00,#ffb400)}
+.caseidx b{display:block;font-size:19px;line-height:1.25;margin:4px 0 6px}
+.caseidx span{display:block;color:var(--soft);font-size:15px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Michael Moraes</b><a href="#nexus">Nexus Construct</a><a href="#mcdonalds">McDonald's</a><a href="#ticket-studio">Ticket-Studio</a><a href="#prospera">Prospera+</a><a href="#skills">Skills</a><a href="#talks">Talks</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>Michael Moraes</b><a href="#cases">Cases</a><a href="#earlier">Experience</a><a href="#skills">Skills</a><a href="#talks">Talks</a><a class="navcta" href="#contact">Contact</a></div></nav>
 
 <header class="wrap hero">
   <div>
@@ -135,6 +146,20 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
     </div>
   </div>
 </header>
+
+<section id="cases">
+  <div class="wrap">
+    <h2>Five cases</h2>
+    <p>From the platform where I learned agents, to production work at McDonald's, a product with AI in the runtime and Brazil's national payments infrastructure.</p>
+    <div class="caseidx">
+      <a class="blue" href="#nexus"><span class="n">Case 1 · Open source R&amp;D</span><b>Nexus Construct</b><span>Where I learned to build agents: layered LLM agents, memory and tracing</span></a>
+      <a class="red" href="#mcdonalds"><span class="n">Case 2 · McDonald's</span><b>Legacy JavaScript to .NET</b><span>Global fiscal system migration with C#/C++ integration</span></a>
+      <a class="red" href="#ticket-studio"><span class="n">Case 3 · McDonald's</span><b>Ticket-Studio</b><span>Guardrailed multi-agent platform for ticket-driven engineering, -36% time per ticket</span></a>
+      <a class="green" href="#prospera"><span class="n">Case 4 · Personal product</span><b>Prospera+</b><span>Family finance app with a hybrid rules + LLM decision layer</span></a>
+      <a class="amber" href="#dda"><span class="n">Case 5 · Financial sector</span><b>DDA at CIP</b><span>Brazil's national system for electronic payment slips, built with FEBRABAN</span></a>
+    </div>
+  </div>
+</section>
 
 <section class="blue band" id="nexus">
   <div class="wrap">
@@ -271,13 +296,31 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
   </div>
 </section>
 
+<section class="amber band" id="dda">
+  <div class="wrap">
+    <div class="kicker" style="color:light-dark(#8a5a00,#ffb400)">Case 5 · Financial sector, 2007 to 2011</div>
+    <div class="two">
+      <div>
+        <h2>DDA: moving Brazil's bank payment slips to electronic delivery</h2>
+        <p>At CIP, Brazil's Interbank Payments Chamber, I was a senior .NET developer and project coordinator on DDA, the national system built with FEBRABAN that delivers payment slips (boletos) electronically to the payer's bank account instead of on paper.</p>
+        <p>I worked alongside the team in Rio de Janeiro that implemented the code, handling the many integrations and the technical work with Brazil's Central Bank (Bacen) that a regulated, national payments system requires.</p>
+      </div>
+      <div class="cards" style="grid-template-columns:1fr;align-content:start">
+        <div class="card"><h3>Standards</h3><p>Set the architecture and development standards for the team.</p></div>
+        <div class="card"><h3>Monitoring</h3><p>Built incident, SLA and operations monitoring tools in ASP.NET and SQL Server.</p></div>
+        <div class="card"><h3>ITIL with compliance</h3><p>Implemented ITIL practices together with the compliance team.</p></div>
+      </div>
+    </div>
+    <p class="stack">.NET · ASP.NET · SQL Server · integrations with the Central Bank of Brazil · ITIL practices</p>
+  </div>
+</section>
+
 <section class="green band" id="earlier">
   <div class="wrap">
     <div class="kicker" style="color:light-dark(#00804a,#3fd28f)">Before that · 2000 to 2021</div>
     <h2>Two decades of business-critical .NET</h2>
     <div class="cards">
       <div class="card"><h3>Crypto exchange back end</h3><p>.NET Core with SQL Server, Redis and Docker, DDD and Clean Architecture; PIX deposits and an Open Banking integration.</p></div>
-      <div class="card"><h3>Brazil's interbank DDA system</h3><p>National electronic payment-slip system built with FEBRABAN at CIP: architecture standards and monitoring tools.</p></div>
       <div class="card"><h3>Government data at scale</h3><p>Heavy SQL Server and Oracle processing, with query optimization and stored procedures.</p></div>
       <div class="card"><h3>Retail and logistics</h3><p>E-commerce for Carrefour, shipment tracking for TNT, and .NET architecture at Omint.</p></div>
     </div>
