@@ -168,20 +168,21 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
 
 <section class="green band" id="prospera">
   <div class="wrap">
-    <div class="kicker">Case 3 · Personal product, AI inside and AI-built</div>
+    <div class="kicker">Case 3 · Personal product: AI in the runtime, built AI-first</div>
     <div class="two">
       <div>
-        <h2>Prospera+: a family budget app with an AI coach built in</h2>
-        <p>Prospera+ helps a household get out of debt. The family shares one monthly budget, and AI runs through the product: Gorpo, an AI wizard, answers questions using the family's real numbers, turns a sentence like "gastei 54,90 no ifood" into an expense, and writes monthly reports and a weekly summary.</p>
-        <p>I also built it AI-first with Google Antigravity (Gemini): I wrote the specs and the domain model, agents wrote the code, and I reviewed and tested every step. It runs in production on a cloud VM, with a FastAPI back end, an Android app and a web dashboard.</p>
+        <h2>Prospera+: a family finance app with a hybrid rules + LLM decision layer</h2>
+        <p>Prospera+ helps a household get out of debt. Inside the app, decisions are split on purpose. Deterministic rules handle everything that must be exact and free: safe-to-spend for today, budget health, categorization, statement parsing and gamification. An LLM is used only where language matters: a conversational agent, free-text parsing when the rules fail, and generated reports.</p>
+        <p>I built it AI-first with Google Antigravity (Gemini): I wrote the specs and the DDD domain model, agents wrote the code, and I reviewed and tested every step. It runs in production on a cloud VM: FastAPI and PostgreSQL behind Caddy, an Android app in React Native and a React web dashboard.</p>
       </div>
       <div class="cards">
-        <div class="card"><h3>AI coach in the app</h3><p>Chat grounded in the family's live budget, with RAG over financial-behaviour tips and a persona with a clear tone of voice.</p></div>
-        <div class="card"><h3>AI that saves typing</h3><p>Natural-language quick-add: a local parser first, an LLM with strict JSON only when the parser fails. Voice entry on Android.</p></div>
-        <div class="card"><h3>Cost-aware LLM routing</h3><p>An OpenAI-compatible gateway with a fallback chain ordered by cost, starting with Gemini Flash Lite, to fit a small monthly budget.</p></div>
+        <div class="card"><h3>Conversational agent with actions</h3><p>The Gorpo chat is grounded in the family's live budget (context injection) plus RAG over a knowledge base. The LLM emits structured commands to create or delete expenses, which the app parses and executes through the API, with guardrails against claiming actions it did not take.</p></div>
+        <div class="card"><h3>Rules first, LLM as fallback</h3><p>Quick-add runs a regex and keyword parser first. Only input it cannot parse goes to an LLM at temperature 0 with a strict JSON schema, validated before it touches the budget.</p></div>
+        <div class="card"><h3>Deterministic engine</h3><p>"Can I spend today?", health levels, bills due in 7 days, XP, missions and achievements are all computed by rules, at zero token cost.</p></div>
+        <div class="card"><h3>Model routing and human in the loop</h3><p>A cost-ordered fallback chain across four models on an OpenAI-compatible gateway. Bank notifications parsed on the device go to an approval queue, with de-duplication, before they become expenses.</p></div>
       </div>
     </div>
-    <p class="stack">Python 3.11 · FastAPI · SQLAlchemy · PostgreSQL · LLM APIs · RAG · React Native · Expo · React · TypeScript · Docker Compose · Caddy</p>
+    <p class="stack">Python 3.11 · FastAPI · SQLAlchemy · PostgreSQL · LLM APIs · RAG (ChromaDB or embeddings with cosine similarity, keyword fallback) · structured output · React Native · Expo · React · TypeScript · Docker Compose · Caddy</p>
     <div class="btns"><a class="btn" href="https://github.com/michaeljmoraes/prospera-plus">Read the code and README</a></div>
   </div>
 </section>
