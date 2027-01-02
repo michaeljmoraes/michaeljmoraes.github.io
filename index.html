@@ -168,20 +168,20 @@ footer{padding:22px 0;font-size:14px;color:var(--soft)}
 
 <section class="green band" id="prospera">
   <div class="wrap">
-    <div class="kicker">Case 3 · Personal product, built AI-first</div>
+    <div class="kicker">Case 3 · Personal product, AI inside and AI-built</div>
     <div class="two">
       <div>
-        <h2>Prospera+: a family budget app built end to end with AI agents</h2>
-        <p>Prospera+ helps a household get out of debt. The family shares one monthly budget, every member logs spending from their phone, and Gorpo, an AI wizard, reads the real numbers and coaches the family in plain language.</p>
-        <p>I built it AI-first with Google Antigravity (Gemini): I wrote the specs and the domain model, agents wrote the code, and I reviewed and tested every step. It runs in production on a cloud VM, with a FastAPI back end, an Android app and a web dashboard.</p>
+        <h2>Prospera+: a family budget app with an AI coach built in</h2>
+        <p>Prospera+ helps a household get out of debt. The family shares one monthly budget, and AI runs through the product: Gorpo, an AI wizard, answers questions using the family's real numbers, turns a sentence like "gastei 54,90 no ifood" into an expense, and writes monthly reports and a weekly summary.</p>
+        <p>I also built it AI-first with Google Antigravity (Gemini): I wrote the specs and the domain model, agents wrote the code, and I reviewed and tested every step. It runs in production on a cloud VM, with a FastAPI back end, an Android app and a web dashboard.</p>
       </div>
       <div class="cards">
-        <div class="card"><h3>Domain-driven back end</h3><p>Budget rules in a pure Python domain layer with unit tests, FastAPI routers and PostgreSQL behind them.</p></div>
-        <div class="card"><h3>AI in the workflow</h3><p>Chat with the family's budget as context, RAG tips, weekly reports and a cost-ordered fallback across LLMs.</p></div>
-        <div class="card"><h3>Less typing</h3><p>Natural-language and voice entry, bank statement import with duplicate detection, and bank notifications turned into suggestions.</p></div>
+        <div class="card"><h3>AI coach in the app</h3><p>Chat grounded in the family's live budget, with RAG over financial-behaviour tips and a persona with a clear tone of voice.</p></div>
+        <div class="card"><h3>AI that saves typing</h3><p>Natural-language quick-add: a local parser first, an LLM with strict JSON only when the parser fails. Voice entry on Android.</p></div>
+        <div class="card"><h3>Cost-aware LLM routing</h3><p>An OpenAI-compatible gateway with a fallback chain ordered by cost, starting with Gemini Flash Lite, to fit a small monthly budget.</p></div>
       </div>
     </div>
-    <p class="stack">Python 3.11 · FastAPI · SQLAlchemy · PostgreSQL · JWT · React Native · Expo · React · TypeScript · Vite · Docker Compose · Caddy · EAS Update</p>
+    <p class="stack">Python 3.11 · FastAPI · SQLAlchemy · PostgreSQL · LLM APIs · RAG · React Native · Expo · React · TypeScript · Docker Compose · Caddy</p>
     <div class="btns"><a class="btn" href="https://github.com/michaeljmoraes/prospera-plus">Read the code and README</a></div>
   </div>
 </section>
