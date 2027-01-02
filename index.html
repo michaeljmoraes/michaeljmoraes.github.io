@@ -260,12 +260,12 @@ details.more summary:focus-visible{outline:3px solid var(--blue);outline-offset:
           </div>
           <small style="display:block;color:var(--soft);font-size:14px;margin-top:8px">Specialists run on faster models, each with only the tools its job needs.</small>
         </div>
-        <div class="box"><b>External systems</b><small>Issue tracker and wiki through MCP. Code changes only in an isolated worktree on a ticket branch. CI and build tools. Least privilege for each.</small></div>
+        <div class="box"><b>External systems</b><small>Integrates with Jira, Git, TeamCity, Confluence, Azure, Databricks and JFrog through MCP and tool calling. Code changes only in an isolated worktree on a ticket branch. Least privilege for each.</small></div>
       </div>
       <div class="kl">
         <div class="box"><b>Always-on standards</b><small>DDD, SOLID, Clean Code, TDD and security rules in every prompt</small></div>
         <div class="box"><b>Skills on demand</b><small>Loaded only when a workflow needs them</small></div>
-        <div class="box"><b>Local RAG + lessons</b><small>Semantic and keyword search on the team's own knowledge, searched before the wiki</small></div>
+        <div class="box"><b>Local RAG + lessons</b><small>Confluence pages and past tickets ingested into a local index, with semantic and keyword search before the wiki</small></div>
         <div class="box"><b>Rules as data</b><small>Workflows, priorities and repositories in configuration files</small></div>
       </div>
     </div>
@@ -286,7 +286,7 @@ details.more summary:focus-visible{outline:3px solid var(--blue);outline-offset:
 
     <div class="dia">
       <h3>Knowledge that compounds</h3>
-      <div class="loop"><span>Work a ticket</span><i>→</i><span>Root cause analysis with a lessons section</span><i>→</i><span>Lessons promoted to the knowledge base</span><i>→</i><span>Local RAG search</span><i>→</i><span>The next ticket starts from what we learned</span></div>
+      <div class="loop"><span>Confluence pages and past tickets ingested</span><i>→</i><span>Work a ticket</span><i>→</i><span>Root cause analysis with a lessons section</span><i>→</i><span>Lessons promoted to the knowledge base</span><i>→</i><span>Local RAG search</span><i>→</i><span>The next ticket starts from what we learned</span></div>
     </div>
 
     <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:30px">
@@ -294,7 +294,7 @@ details.more summary:focus-visible{outline:3px solid var(--blue);outline-offset:
       <div class="card"><h3>Quality gates</h3><p>Before every pull request: 95% coverage on changed code and a fully green test suite.</p></div>
       <div class="card"><h3>Installs like a product</h3><p>An agentic installer sets it up from a replication guide and pauses for secrets, which never go into the chat. Taught through a 13-page team wiki and a 7-module AI-First Development course.</p></div>
     </div>
-    <p class="stack">GitHub Copilot agent mode · custom agents · hooks · MCP · RAG · ChromaDB · local embeddings · model routing: Claude, GPT, Gemini · C# / .NET · Jira · Confluence · Bitbucket · TeamCity</p>
+    <p class="stack">GitHub Copilot agent mode · custom agents · hooks · MCP · RAG · ChromaDB · local embeddings · model routing: Claude, GPT, Gemini · C# / .NET · Jira · Git (Bitbucket) · TeamCity · Confluence · Azure · Databricks · JFrog</p>
   </div>
 </section>
 
